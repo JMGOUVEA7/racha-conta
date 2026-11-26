@@ -19,7 +19,31 @@ export function lerValor(texto) {
   limpo = limpo.replace('R$', '');
   limpo = limpo.trim();
   limpo = limpo.replace(',', '.');
-  return paraCentavos(Number(limpo));
+
+  const partes = limpo.split('.');
+  const numero = Number(limpo);
+
+  if (limpo === '') {
+    return null;
+  }
+
+  if (Number.isNaN(numero)) {
+    return null;
+  }
+
+  if (numero <= 0) {
+    return null;
+  }
+
+  if (partes.length > 2) {
+    return null;
+  }
+
+  if (partes.length === 2 && partes[1].length > 2) {
+    return null;
+  }
+
+  return paraCentavos(numero);
 }
 
 // função que transforma em centavos

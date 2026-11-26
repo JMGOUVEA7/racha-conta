@@ -64,6 +64,18 @@ test.each([
   expect(lerValor(texto)).toBe(esperado);
 });
 
+test.each([
+  '',
+  'abc',
+  '0',
+  '0,00',
+  '-10',
+  '187,505',
+])(
+  'lerValor("%s") dá null', (texto) => {
+    expect(lerValor(texto)).toBe(null);
+  });
+
 
 // teste do lerPessoas
 
