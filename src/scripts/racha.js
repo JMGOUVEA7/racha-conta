@@ -1,19 +1,17 @@
 import fs from "node:fs";
 import pc from "picocolors";
 import {
-  paraCentavos,
   calcularGorjeta,
   formatarReais,
   lerValor,
-  lerPessoas
+  lerPessoas,
+  somarItens,
+  dividirConta
 } from "../regras/conta.js";
 
 const texto = fs.readFileSync("src/data/conta.json", "utf-8");
 const conta = JSON.parse(texto);
-const subtotal = conta.itens.reduce(
-  (total, item) => total + item.preco * item.quantidade,
-  0,
-);
+
 
 // título
 console.log("Racha-conta:", conta.restaurante);
@@ -25,7 +23,7 @@ if (process.argv[3]) {
 }
 
 // subtotal centavos
-let subtotalCentavos = paraCentavos(subtotal);
+let subtotalCentavos = somarItens(conta.itens);
 if (process.argv[2]) {
   subtotalCentavos = lerValor(process.argv[2]);
 }
@@ -46,7 +44,7 @@ else {
   const gorjetaCentavos = calcularGorjeta(subtotalCentavos, conta.gorjeta);
   const totalCentavos = subtotalCentavos + gorjetaCentavos;
   const Total = formatarReais(totalCentavos);
-  const porPessoa = Math.floor(totalCentavos / pessoas);
+  const partes = dividirConta(totalCentavos, pessoas);
   const sobra = totalCentavos % pessoas;
   const filtro = conta.itens.filter((numero) => numero.preco > 50);
 
@@ -80,8 +78,8 @@ else {
 
   console.log("Itens acima de R$ 50: ", filtro.length);
 
-  console.log(`Por pessoa: ${formatarReais(porPessoa)}`);
-
-  console.log(`Centavos que sobram: ${Math.round(sobra)}`,);
+  for (let i = 0; i < partes.length; i++) {
+    console.log(`Pessoa ${i + 1}: ${formatarReais(partes[i])}`);
+  }
 }
 
