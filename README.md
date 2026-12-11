@@ -34,4 +34,6 @@ Itens acima de R$ 50: 2
 npx serve .
 ```
 
+Acesse o link http://localhost:3000/web/ para utilizar a interface gráfica.
+
 ![Interface do racha-conta com a conta dividida](docs/interface.png)
