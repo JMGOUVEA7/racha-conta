@@ -5,7 +5,9 @@ import {
   lerValor, 
   lerPessoas,
   somarItens,
-  dividirConta
+  dividirConta,
+  formatarDataHora,
+  montarRecibo
 } from './conta.js';
 
 
@@ -124,7 +126,6 @@ test.each([
   expect(dividirConta(total, pessoas)).toEqual(esperado);
 });
 
-
 test('a soma das partes de dividirConta(20625, 4) dá 20625', () => {
   let soma = 0;
 
@@ -133,4 +134,40 @@ test('a soma das partes de dividirConta(20625, 4) dá 20625', () => {
   }
 
   expect(soma).toBe(20625);
+});
+
+
+// teste do formatarDataHora
+
+test('formatarDataHora mostra dia, mês, ano, hora e minuto', () => {
+  const data = new Date(2026, 9, 28, 19, 42);
+  expect(formatarDataHora(data)).toBe('28/10/2026 19:42');
+});
+
+test('formatarDataHora põe zero à esquerda', () => {
+  const data = new Date(2026, 2, 5, 9, 7);
+  expect(formatarDataHora(data)).toBe('05/03/2026 09:07');
+});
+
+
+// teste do recibo
+
+test('o recibo no dia 28 de outubro de 2026, às 19h42 dá ', () => {
+  const recibo = montarRecibo({
+    restaurante: 'Cantina Bella Nonna',
+    subtotal: 18750,
+    percentual: 10,
+    pessoas: 4,
+    data: new Date(2026, 9, 28, 19, 42,)
+  });
+
+  expect(recibo.split('\n')).toEqual(["Cantina Bella Nonna", 
+    "28/10/2026 19:42", 
+    "Subtotal: R$ 187,50", 
+    "Gorjeta (10%): R$ 18,75", 
+    "Total: R$ 206,25",
+    "Pessoa 1: R$ 51,57",
+    "Pessoa 2: R$ 51,56",
+    "Pessoa 3: R$ 51,56",
+    "Pessoa 4: R$ 51,56"]);
 });

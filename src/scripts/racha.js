@@ -1,12 +1,10 @@
 import fs from "node:fs";
 import pc from "picocolors";
 import {
-  calcularGorjeta,
-  formatarReais,
   lerValor,
   lerPessoas,
   somarItens,
-  dividirConta
+  montarRecibo
 } from "../regras/conta.js";
 
 const texto = fs.readFileSync("src/data/conta.json", "utf-8");
@@ -37,49 +35,16 @@ else if(pessoas <= 0){
 else if (pessoas === null) {
   console.log(`Número de pessoas inválido: "${process.argv[3]}". Digite um número inteiro de 1 a 50.`);
 } 
-else {
-
-  // DECLARAÇÃO DAS VARIÁVEIS
-
-  const gorjetaCentavos = calcularGorjeta(subtotalCentavos, conta.gorjeta);
-  const totalCentavos = subtotalCentavos + gorjetaCentavos;
-  const Total = formatarReais(totalCentavos);
-  const partes = dividirConta(totalCentavos, pessoas);
-  const sobra = totalCentavos % pessoas;
-  const filtro = conta.itens.filter((numero) => numero.preco > 50);
-
-  // Unidades pedidas quantidades de todos os itens
-  const UnidadesPedidas = conta.itens.reduce(
-    (total, item) => total + item.quantidade,
-    0,
-  );
-
-  // IMPRIMIR RESULTADOS
-
-  // título
-  console.log(pc.bold('Racha-conta:'), conta.restaurante);
-
-  //quantidade de pessoas
-  console.log('Pessoas na mesa:', pessoas);
-
-  // itens na conta
-  console.log("Itens na conta:", conta.itens.length);
-
-  // tabela de itens
-  console.table(conta.itens);
-
-  console.log(`Subtotal: ${formatarReais(subtotalCentavos)}`);
-
-  console.log(`Gorjeta (${conta.gorjeta}%): ${formatarReais(gorjetaCentavos)}`);
-
-  console.log(`Total: ${Total}`);
-
-  console.log(`Unidades pedidas: ${UnidadesPedidas}`);
-
-  console.log("Itens acima de R$ 50: ", filtro.length);
-
-  for (let i = 0; i < partes.length; i++) {
-    console.log(`Pessoa ${i + 1}: ${formatarReais(partes[i])}`);
-  }
+ else {
+  const recibo = montarRecibo({
+    restaurante: conta.restaurante,
+    subtotal: subtotalCentavos,
+    percentual: conta.gorjeta,
+    pessoas: pessoas,
+    data: new Date(),
+  });
+  console.log(pc.bold('Racha-conta'));
+  console.log(recibo);
 }
+
 
