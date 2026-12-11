@@ -1,6 +1,6 @@
 # racha-conta
 
-Divide a conta do restaurante entre pesosas da mesa, sem perdernenhum centavo.
+Divide a conta do restaurante entre pessoas da mesa, sem perder nenhum centavo.
 
 ## Como rodar
 
